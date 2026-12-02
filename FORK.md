@@ -1,16 +1,15 @@
 # enzUI Moonlight Common Rust fork
 
-Based on MrCreativ3001/moonlight-common-rust at
-`a972937b2e84b21a6a390873930e3afe4cfa767d`, which remains the upstream Rust tip.
-Upstream history, package identities and GPL-3.0 notices are preserved.
+Based on [upstream](https://github.com/MrCreativ3001/moonlight-common-rust) at
+`a972937b2e84b21a6a390873930e3afe4cfa767d`. The fork retains upstream history,
+package identities and GPL-3.0 notices.
 
 Separate changes:
 
 - Disable the optional native diagnostic callback and remove the unused Rust
   variadic formatter so the native backend compiles on stable Rust.
 - Keep the native connection claim until synchronous, idempotent shutdown has
-  stopped workers and cleared callbacks. Drop never creates replacement streams
-  or detached cleanup workers. Fallible startup retains the same ownership.
+  stopped workers and cleared callbacks. The same ownership covers partial startup.
 - Pin newer official native Common-C code and its upstream ENet/NanoRS submodules.
   Their original repositories and licenses are retained, without source copies.
 

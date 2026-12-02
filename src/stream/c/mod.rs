@@ -757,7 +757,7 @@ impl MoonlightStream {
             .connection_exists
             .lock()
             .expect("connection lock poisoned");
-        // The claim remains held until native workers and their callbacks are retired.
+        // SAFETY: The claim lock serializes native shutdown and protects callbacks until cleanup.
         unsafe {
             LiStopConnection();
         }
