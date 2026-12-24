@@ -10,8 +10,9 @@ Separate changes:
   variadic formatter so the native backend compiles on stable Rust.
 - Keep the native connection claim until synchronous, idempotent shutdown has
   stopped workers and cleared callbacks. The same ownership covers partial startup.
-- Pin newer official native Common-C code and its upstream ENet/NanoRS submodules.
-  Their original repositories and licenses are retained, without source copies.
+- Pin our [Common-C fork](https://github.com/enz1m/enzim-moonlight-common-c), which
+  adds selected newer upstream fixes, and its upstream ENet/NanoRS submodules.
+  Original authors and licenses are retained, without source copies.
 
 Remote disables default features and uses `std,openssl,stream-c`. Its own bounded
 HTTP implementation verifies paired server certificates. The upstream optional
