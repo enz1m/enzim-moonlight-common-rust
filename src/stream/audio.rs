@@ -207,6 +207,7 @@ pub trait AudioDecoder {
     fn stop(&mut self);
 
     /// This callback provides Opus audio data to be decoded and played. sampleLength is in bytes.
+    /// An empty sample stands for a lost packet that the decoder should conceal.
     fn decode_and_play_sample(&mut self, sample: AudioFrame<&[u8]>);
 
     fn config(&self) -> AudioConfig;

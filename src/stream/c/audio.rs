@@ -100,7 +100,12 @@ unsafe extern "C" fn start() {
 
 unsafe extern "C" fn decode_and_play_sample(data: *mut c_char, len: c_int) {
     global_decoder(|decoder| unsafe {
-        let data = slice::from_raw_parts(data as *mut u8, len as usize);
+        // A lost packet arrives as a null pointer.
+        let data = if data.is_null() {
+            &[]
+        } else {
+            slice::from_raw_parts(data as *const u8, len as usize)
+        };
 
         let timestamp = {
             let mut lock = TIMESTAMP_TRACKER
