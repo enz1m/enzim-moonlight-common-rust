@@ -1,3 +1,5 @@
+> This is the enzimOS fork. Questions about it are welcome on the [enzimOS forum](https://forum.enzim.dev).
+
 > enzUI fork: see [FORK.md](FORK.md) for the downstream changes.
 
 # moonlight-common-rust
